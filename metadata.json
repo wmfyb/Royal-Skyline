@@ -1,0 +1,6 @@
+{
+  "name": "Aura Skyline Global",
+  "description": "Plataforma web corporativa i d'adquisició de projectes de gratacels de luxe a Dubai, Miami i Tòquio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
