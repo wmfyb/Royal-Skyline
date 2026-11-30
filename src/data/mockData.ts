@@ -1,10 +1,20 @@
 import { Project, OfficeLocation, BlogPost } from '../types/index.ts';
+import heroSkylineImg from '../assets/images/hero_skyline_panoramic_1794250451803.jpg';
+import aboutStudioImg from '../assets/images/about_executive_studio_1794855081983.jpg';
+import aboutFacadeImg from '../assets/images/about_facade_engineering_1794855081106.jpg';
+import towerDubaiSolarisImg from '../assets/images/tower_dubai_solaris_1794250455565.jpg';
+import towerMiamiAzureImg from '../assets/images/tower_miami_azure_1794250453603.jpg';
+import towerTokyoZenithImg from '../assets/images/tower_tokyo_zenith_1794250454635.jpg';
+import towerMiamiLuminaImg from '../assets/images/tower_miami_lumina_1794250454114.jpg';
+import blogDubaiMarinaImg from '../assets/images/blog_dubai_marina_1794855081531.jpg';
+import blogTokyoEngineeringImg from '../assets/images/blog_tokyo_engineering_1794855082470.jpg';
+import blogMiamiWaterfrontImg from '../assets/images/blog_miami_waterfront_1794855082747.jpg';
 
-export const HERO_IMAGE = '/src/assets/images/hero_skyline_panoramic_1794250451803.jpg';
+export const HERO_IMAGE = heroSkylineImg;
 
 export const ABOUT_IMAGES = {
-  studio: '/src/assets/images/about_executive_studio_1794855081983.jpg',
-  facade: '/src/assets/images/about_facade_engineering_1794855081106.jpg',
+  studio: aboutStudioImg,
+  facade: aboutFacadeImg,
 };
 
 export const PROJECTS: Project[] = [
@@ -25,7 +35,7 @@ export const PROJECTS: Project[] = [
     completionDate: 'Q4 2027',
     architect: 'Foster & Kere International Atelier',
     certification: 'LEED Platinum & WiredScore Platinum',
-    imagePath: '/src/assets/images/tower_dubai_solaris_1794250455565.jpg',
+    imagePath: towerDubaiSolarisImg,
     highlights: [
       'Façana de torsió progressiva amb aïllament tèrmic avançat',
       'Heliport privat certificat a la planta 86',
@@ -61,7 +71,7 @@ export const PROJECTS: Project[] = [
     completionDate: 'Q2 2027',
     architect: 'Arquitectonica Studio & Zaha Associates',
     certification: 'WELL Gold & LEED Gold Certified',
-    imagePath: '/src/assets/images/tower_miami_azure_1794250453603.jpg',
+    imagePath: towerMiamiAzureImg,
     highlights: [
       'Balcons continus de 3 metres de profunditat en cada planta',
       'Marina privada amb atracador per a iots de fins a 130 peus',
@@ -97,7 +107,7 @@ export const PROJECTS: Project[] = [
     completionDate: 'Q1 2028',
     architect: 'Kengo Kuma Associated Architects',
     certification: 'CASBEE S-Rank (Màxim Estàndard Japonès) & LEED Platinum',
-    imagePath: '/src/assets/images/tower_tokyo_zenith_1794250454635.jpg',
+    imagePath: towerTokyoZenithImg,
     highlights: [
       'Exoesquelet estructural de titani amb amortidors telescòpics',
       'Jardins zen suspesos cada 15 plantes amb espècies autòctones',
@@ -133,7 +143,7 @@ export const PROJECTS: Project[] = [
     completionDate: 'Q3 2027',
     architect: 'BIG - Bjarke Ingels Group',
     certification: 'LEED Platinum & Microclimate Adaptive Shield',
-    imagePath: '/src/assets/images/tower_miami_lumina_1794250454114.jpg',
+    imagePath: towerMiamiLuminaImg,
     highlights: [
       'Agulla cònica d’il·luminació programable amb estètica d’escultura urbana',
       'Observatori astronòmic de cúpula oberta a 350 metres',
@@ -169,7 +179,7 @@ export const PROJECTS: Project[] = [
     completionDate: 'Q2 2028',
     architect: 'SOM (Skidmore, Owings & Merrill) & Aura Atelier',
     certification: 'LEED Platinum Net-Zero Energy & SmartScore Platinum',
-    imagePath: '/src/assets/images/hero_skyline_panoramic_1794250451803.jpg',
+    imagePath: heroSkylineImg,
     highlights: [
       'Segona torre més alta del districte financer de Dubai',
       'Planta d’energia solar integrada de 4,2 MW de potència',
@@ -227,7 +237,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Anàlisi de Mercat',
     date: '3 de Març de 2026',
     readTime: '6 min de lectura',
-    imagePath: '/src/assets/images/blog_dubai_marina_1794855081531.jpg',
+    imagePath: blogDubaiMarinaImg,
     excerpt: 'Com la demanda de gratacels autosuficients amb eficiència energètica neta està impulsant un increment mitjà del 14,8% anual en el valor del sòl aeri del Golf Pèrsic.',
     content: [
       'El mercat immobiliari d’alta cota a Dubai ha evolucionat des de l’ostentació inicial cap a una disciplina financera i arquitectònica d’altíssim nivell. Els fons sobirans i les fortunes privades busquen avui actius que ofereixin alhora seguretat patrimonial, eficiència energètica i rendiments nets sostinguts.',
@@ -245,7 +255,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Enginyeria Estructural',
     date: '18 de Febrer de 2026',
     readTime: '8 min de lectura',
-    imagePath: '/src/assets/images/blog_tokyo_engineering_1794855082470.jpg',
+    imagePath: blogTokyoEngineeringImg,
     excerpt: 'Un examen tècnic profund sobre els amortidors de massa líquida sincronitzada i l’exoesquelet de titani que permeten resistir sismes de magnitud 9,0 sense danys estructurals.',
     content: [
       'Construir un gratacels de més de 340 metres a Tòquio requereix vèncer dues forces naturals extremes: els terratrèmols de gran intensitat provocats per la falla del Pacífic i els tifons que assoten la badia de Tòquio durant la tardor.',
@@ -263,7 +273,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Inversió Patrimonial',
     date: '28 de Gener de 2026',
     readTime: '5 min de lectura',
-    imagePath: '/src/assets/images/blog_miami_waterfront_1794855082747.jpg',
+    imagePath: blogMiamiWaterfrontImg,
     excerpt: 'Per què la combinació d’amarratge per a superiots i accessibilitat directa als centres financers de Brickell converteix Biscayne Bay en la façana marítima més cotitzada dels Estats Units.',
     content: [
       'Miami s’ha consolidat definitivament com la capital financera del sud dels Estats Units. La migració massiva de firmes de private equity, gestores de patrimoni familiar i fons tecnològics des de Nova York i Califòrnia ha disparat la demanda de residències d’alta gamma.',
@@ -281,7 +291,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Anàlisi de Mercat',
     date: '14 de Gener de 2026',
     readTime: '7 min de lectura',
-    imagePath: '/src/assets/images/tower_tokyo_zenith_1794250454635.jpg',
+    imagePath: towerTokyoZenithImg,
     excerpt: 'L’escassetat de parcel·les edificables a Roppongi i l’exigència de certificació CASBEE S-Rank impulsen les rendes prime japoneses a màxims històrics.',
     content: [
       'El districte de Minato-ku concentra més del 65% de les seus multinacionals tecnològiques i financeres establertes al Japó. La limitada disponibilitat de sòl urbà força el creixement vertical amb estàndards ambientals i sísmics estrictes.',
@@ -299,7 +309,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Anàlisi de Mercat',
     date: '4 de Gener de 2026',
     readTime: '5 min de lectura',
-    imagePath: '/src/assets/images/tower_miami_lumina_1794250454114.jpg',
+    imagePath: towerMiamiLuminaImg,
     excerpt: 'Anàlisi quantitativa de com el corredor Brickell–Downtown ha captat més de 12.000 milions de dòlars en nous actius residencials i corporatius d’alta cota.',
     content: [
       'Durant els darrers trenta-sis mesos, més de 140 gestores patrimonials d’Europa, Amèrica Llatina i el nord-est dels Estats Units han traslladat la seva operativa principal a l’entorn de Brickell Avenue.',
@@ -317,7 +327,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Enginyeria Estructural',
     date: '19 de Desembre de 2025',
     readTime: '7 min de lectura',
-    imagePath: '/src/assets/images/tower_dubai_solaris_1794250455565.jpg',
+    imagePath: towerDubaiSolarisImg,
     excerpt: 'Com la geometria de torsió progressiva a The Solaris Spiral Tower trenca els vòrtexs eòlics a més de 400 metres i millora el rendiment estructural.',
     content: [
       'A partir dels 350 metres d’alçada, el principal repte d’un gratacels no és el pes vertical sinó la formació de vòrtexs de von Kármán generats pel vent lateral continu.',
@@ -335,7 +345,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Enginyeria Estructural',
     date: '2 de Desembre de 2025',
     readTime: '6 min de lectura',
-    imagePath: '/src/assets/images/about_facade_engineering_1794855081106.jpg',
+    imagePath: aboutFacadeImg,
     excerpt: 'Especificacions de multicapa estructural, juntes d’expansió passiva i filtració atmosfèrica MERV 16 aplicades a Azure Waterfront i Lumina Spire.',
     content: [
       'La primera línia de Biscayne Bay exigeix una envolupant arquitectònica capaç de resistir ràfegues superiors a 280 km/h i impactes d’alta energia sense perdre hermeticitat.',
@@ -353,7 +363,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Inversió Patrimonial',
     date: '17 de Novembre de 2025',
     readTime: '6 min de lectura',
-    imagePath: '/src/assets/images/hero_skyline_panoramic_1794250451803.jpg',
+    imagePath: heroSkylineImg,
     excerpt: 'Guia pràctica per a inversors internacionals sobre comptes de garantia regulats pel DLD, protecció jurídica de dipòsits i residència de llarga durada als EAU.',
     content: [
       'Adquirir un actiu immobiliari de gran valor a Dubai ofereix un marc fiscal i jurídic altament competitiu, especialment sota el paraigua regulador del DIFC i les lleis de propietat plena (freehold).',
@@ -371,7 +381,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Inversió Patrimonial',
     date: '29 d’Octubre de 2025',
     readTime: '5 min de lectura',
-    imagePath: '/src/assets/images/about_executive_studio_1794855081983.jpg',
+    imagePath: aboutStudioImg,
     excerpt: 'Com els vehicles de coinversió des de 180.000 € permeten participar simultàniament en la renda corporativa i revalorització de torres a tres continents.',
     content: [
       'Tradicionalment, la inversió directa en megatallers icònics quedava restringida a grans consorcis sobirans o adquisicions d’unitats individuals multimilionàries.',
