@@ -665,7 +665,7 @@ const BLOG_LOCALIZATIONS: Partial<Record<Locale, Record<string, Omit<BlogPost, '
       author: { name: 'Khalid Al-Maktoum', role: 'Director de Estrategia de Inversión en Oriente Medio' },
     },
     'tokyo-earthquake-engineering': {
-      title: 'Innovación antisísmica en los megatallers de Tokio: la ingeniería detrás de Zenith Tower',
+      title: 'Innovación antisísmica en los rascacielos megatall de Tokio: la ingeniería detrás de Zenith Tower',
       category: 'Ingeniería Estructural',
       date: '18 de Febrero de 2026',
       readTime: '8 min de lectura',

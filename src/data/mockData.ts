@@ -251,7 +251,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: 'tokyo-earthquake-engineering',
-    title: 'Innovació antisísmica en els megatallers de Tòquio: l’enginyeria darrera del Zenith Tower',
+    title: 'Innovació antisísmica en els gratacels megatall de Tòquio: l’enginyeria darrera del Zenith Tower',
     category: 'Enginyeria Estructural',
     date: '18 de Febrer de 2026',
     readTime: '8 min de lectura',
@@ -384,7 +384,7 @@ export const BLOG_POSTS: BlogPost[] = [
     imagePath: aboutStudioImg,
     excerpt: 'Com els vehicles de coinversió des de 180.000 € permeten participar simultàniament en la renda corporativa i revalorització de torres a tres continents.',
     content: [
-      'Tradicionalment, la inversió directa en megatallers icònics quedava restringida a grans consorcis sobirans o adquisicions d’unitats individuals multimilionàries.',
+      'Tradicionalment, la inversió directa en gratacels megatall icònics quedava restringida a grans consorcis sobirans o adquisicions d’unitats individuals multimilionàries.',
       'Mitjançant la participació fiduciària fraccionada de Royal Skyline Global, els Family Offices poden distribuir capital entre Dubai, Miami i Tòquio amb tiquets d’entrada regulats i liquiditat programada.',
       'Cada vehicle combina fluxos periòdics derivats del lloguer corporatiu a seus diplomàtiques amb el potencial de plusvàlua patrimonial en el moment del lliurament.'
     ],

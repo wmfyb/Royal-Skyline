@@ -113,9 +113,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       setReservationRef(ref);
       setSubmitted(true);
     } catch {
-      setSubmitError(
-        'No s’ha pogut tramitar la sol·licitud de reserva en aquest moment. Torna-ho a intentar.'
-      );
+      setSubmitError(m.reservationError);
     } finally {
       setIsSubmitting(false);
     }
@@ -123,30 +121,30 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
   const handleDownloadDossier = () => {
     const textContent = `=====================================================
-ROYAL SKYLINE GLOBAL - EXECUTIVE ACQUISITION DOSSIER
+${m.dossierHeading}
 =====================================================
-Project: ${project.name}
-City: ${t.cities[project.city]}
-Architect: ${project.architect}
-Certification: ${project.certification}
-Height: ${project.heightMeters} ${m.metersUnit} (${project.floors} ${m.floorsUnit})
-Completion: ${project.completionDate}
+${m.dossierProjectLabel}: ${project.name}
+${m.dossierCityLabel}: ${t.cities[project.city]}
+${m.architectLabel} ${project.architect}
+${m.dossierCertLabel}: ${project.certification}
+${m.dossierHeightLabel}: ${project.heightMeters} ${m.metersUnit} (${project.floors} ${m.floorsUnit})
+${m.deliveryLabel} ${project.completionDate}
 
-UNIT:
-Typology: ${selectedTypology.name}
-Area: ${selectedTypology.area}
-Layout: ${selectedTypology.bedrooms}
-Price: ${selectedTypology.price}
-Escrow Deposit (5%): ${depositAmount.toLocaleString('en-US')} €
+${m.dossierUnitSection}:
+${m.dossierTypologyLabel}: ${selectedTypology.name}
+${m.dossierAreaLabel}: ${selectedTypology.area}
+${m.dossierLayoutLabel}: ${selectedTypology.bedrooms}
+${m.dossierPriceLabel}: ${selectedTypology.price}
+${m.depositLabel} ${depositAmount.toLocaleString('en-US')} €
 
-HIGHLIGHTS:
+${m.dossierHighlightsSection}:
 ${project.highlights.map((h) => `- ${h}`).join('\n')}
 
-AMENITIES:
+${m.dossierAmenitiesSection}:
 ${project.amenities.map((a) => `- ${a}`).join('\n')}
 
 ${m.escrowNotice}
-Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
+Royal Skyline Global S.L. · DIFC ${t.cities.Dubai} · Brickell ${t.cities.Miami} · Roppongi ${t.cities.Tokio}
 =====================================================`;
 
     const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
@@ -159,26 +157,26 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative bg-white border border-stone-200 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl text-stone-900 flex flex-col">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
+      <div className="relative bg-white border border-neutral-200 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl text-[#111111] flex flex-col">
         {/* Sticky Header & Visual Mode Switcher */}
-        <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-stone-200 z-20">
+        <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-neutral-200 z-20">
           <div className="px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#8F592B] font-medium uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#111111] font-semibold uppercase tracking-wider">
                 <span>{t.cities[project.city]}</span>
-                <span aria-hidden="true" className="text-stone-300">·</span>
-                <span className="text-stone-500 normal-case font-mono tabular-nums">
+                <span aria-hidden="true" className="text-neutral-300">·</span>
+                <span className="text-neutral-500 normal-case font-mono tabular-nums font-normal">
                   {project.heightMeters} {m.metersUnit} · {project.floors} {m.floorsUnit}
                 </span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-stone-900 font-display truncate">
+              <h3 className="text-lg sm:text-xl font-bold text-[#111111] font-display truncate">
                 {project.name}
               </h3>
             </div>
             <button
               onClick={onClose}
-              className="p-2 text-stone-400 hover:text-stone-800 rounded-lg hover:bg-stone-100 transition-colors focus:outline-none cursor-pointer shrink-0"
+              className="p-2 text-neutral-500 hover:text-[#111111] rounded-lg hover:bg-neutral-100 transition-colors focus:outline-none cursor-pointer shrink-0"
               aria-label={m.close}
             >
               <X className="w-5 h-5" />
@@ -187,14 +185,14 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
 
           {!submitted && (
             <div className="px-4 sm:px-6 pb-3 flex items-center gap-2">
-              <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto bg-stone-100 p-1 rounded-lg border border-stone-200 gap-1">
+              <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto bg-neutral-100 p-1 rounded-lg border border-neutral-200 gap-1">
                 <button
                   type="button"
                   onClick={() => setActiveTab('specs')}
                   className={`px-3 sm:px-4 py-1.5 text-xs font-medium rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     activeTab === 'specs'
-                      ? 'bg-[#26211D] text-white font-semibold shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900'
+                      ? 'bg-[#111111] text-white font-semibold shadow-xs'
+                      : 'text-neutral-600 hover:text-[#111111]'
                   }`}
                 >
                   <FileText className="w-3.5 h-3.5 shrink-0" />
@@ -205,8 +203,8 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                   onClick={() => setActiveTab('reserve')}
                   className={`px-3 sm:px-4 py-1.5 text-xs font-medium rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                     activeTab === 'reserve'
-                      ? 'bg-[#e09f65] text-[#1F1C19] font-semibold shadow-xs'
-                      : 'text-stone-600 hover:text-stone-900'
+                      ? 'bg-[#111111] text-white font-semibold shadow-xs'
+                      : 'text-neutral-600 hover:text-[#111111]'
                   }`}
                 >
                   <KeyRound className="w-3.5 h-3.5 shrink-0" />
@@ -221,65 +219,65 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
         <div className="p-4 sm:p-6 space-y-6 flex-1">
           {submitted ? (
             <div className="py-8 text-center max-w-lg mx-auto space-y-6">
-              <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-[#111111] text-white flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <div>
-                <h4 className="text-2xl font-bold text-stone-900 font-display mb-2">
+                <h4 className="text-2xl font-bold text-[#111111] font-display mb-2">
                   {m.reservationSuccessTitle}
                 </h4>
-                <p className="text-sm text-stone-600 leading-relaxed">
+                <p className="text-sm text-neutral-600 leading-relaxed">
                   {m.reservationSuccessDesc1}{' '}
-                  <strong className="text-[#8F592B]">{selectedTypology.name}</strong>{' '}
+                  <strong className="text-[#111111]">{selectedTypology.name}</strong>{' '}
                   {m.reservationSuccessDesc2}{' '}
-                  <strong className="text-stone-900">{project.name}</strong>{' '}
+                  <strong className="text-[#111111]">{project.name}</strong>{' '}
                   {m.reservationSuccessDesc3}
                 </p>
               </div>
 
               {/* Booking Summary Card */}
-              <div className="bg-stone-50 p-5 rounded-xl border border-stone-200 text-start space-y-2 text-xs">
-                <div className="flex justify-between py-1 border-b border-stone-200 gap-2">
-                  <span className="text-stone-500">{m.fiduciaryRef}</span>
-                  <span className="font-mono text-[#8F592B] font-bold">{reservationRef}</span>
+              <div className="bg-neutral-50 p-5 rounded-xl border border-neutral-200 text-start space-y-2 text-xs">
+                <div className="flex justify-between py-1 border-b border-neutral-200 gap-2">
+                  <span className="text-neutral-500">{m.fiduciaryRef}</span>
+                  <span className="font-mono text-[#111111] font-bold">{reservationRef}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-stone-200 gap-2">
-                  <span className="text-stone-500">{m.applicantLabel}</span>
-                  <span className="text-stone-900 font-medium">{formData.fullName}</span>
+                <div className="flex justify-between py-1 border-b border-neutral-200 gap-2">
+                  <span className="text-neutral-500">{m.applicantLabel}</span>
+                  <span className="text-[#111111] font-medium">{formData.fullName}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-stone-200 gap-2">
-                  <span className="text-stone-500">{m.unitSurfaceLabel}</span>
-                  <span className="text-stone-900 font-mono text-end">
+                <div className="flex justify-between py-1 border-b border-neutral-200 gap-2">
+                  <span className="text-neutral-500">{m.unitSurfaceLabel}</span>
+                  <span className="text-[#111111] font-mono text-end">
                     {selectedTypology.name} ({selectedTypology.area})
                   </span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-stone-200 gap-2">
-                  <span className="text-stone-500">{m.acquisitionPriceLabel}</span>
-                  <span className="text-stone-900 font-mono font-semibold">
+                <div className="flex justify-between py-1 border-b border-neutral-200 gap-2">
+                  <span className="text-neutral-500">{m.acquisitionPriceLabel}</span>
+                  <span className="text-[#111111] font-mono font-semibold">
                     {selectedTypology.price}
                   </span>
                 </div>
                 <div className="flex justify-between py-1 gap-2">
-                  <span className="text-stone-500">{m.blockingDepositLabel}</span>
-                  <span className="text-[#8F592B] font-mono font-bold">
+                  <span className="text-neutral-500">{m.blockingDepositLabel}</span>
+                  <span className="text-[#111111] font-mono font-bold">
                     {depositAmount.toLocaleString('en-US')} €
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-stone-500">{m.directorContactNote}</p>
+              <p className="text-xs text-neutral-500">{m.directorContactNote}</p>
 
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   onClick={handleDownloadDossier}
-                  className="w-full py-3 px-4 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-medium rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer border border-stone-200"
+                  className="w-full py-3 px-4 bg-white hover:bg-neutral-100 text-[#111111] text-xs font-semibold rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer border border-neutral-300"
                 >
-                  <Download className="w-4 h-4 text-[#8F592B]" />
+                  <Download className="w-4 h-4 text-[#111111]" />
                   <span>{m.downloadCertBtn}</span>
                 </button>
                 <button
                   onClick={onClose}
-                  className="w-full py-3 px-4 bg-[#e09f65] hover:bg-[#cf8c51] text-[#1F1C19] text-xs font-semibold rounded-md transition-colors cursor-pointer"
+                  className="w-full py-3 px-4 bg-[#111111] hover:bg-neutral-800 text-white text-xs font-semibold rounded-md transition-colors cursor-pointer"
                 >
                   {m.closeBackBtn}
                 </button>
@@ -289,36 +287,36 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
             /* VISUAL ARCHITECTURAL TECHNICAL SHEET VIEW */
             <div className="space-y-6">
               {/* Visual Hero Architectural Frame */}
-              <div className="relative h-56 sm:h-72 rounded-xl overflow-hidden border border-stone-200 bg-stone-900">
+              <div className="relative h-56 sm:h-72 rounded-xl overflow-hidden border border-neutral-200 bg-[#0A0A0A]">
                 <img
                   src={project.imagePath}
                   alt={project.name}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/25 to-stone-950/35" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35" />
 
                 <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded bg-stone-950/75 backdrop-blur-md text-[11px] font-semibold uppercase tracking-wider text-[#e09f65] border border-[#e09f65]/30">
+                  <span className="px-2.5 py-1 rounded bg-[#0A0A0A]/90 backdrop-blur-md text-[11px] font-semibold uppercase tracking-wider text-white border border-white/15">
                     {project.certification}
                   </span>
-                  <span className="px-2.5 py-1 rounded bg-stone-950/75 backdrop-blur-md text-[11px] font-mono text-stone-100 border border-stone-700/70">
+                  <span className="px-2.5 py-1 rounded bg-[#0A0A0A]/90 backdrop-blur-md text-[11px] font-mono text-neutral-200 border border-white/15">
                     {project.status}
                   </span>
                 </div>
 
                 <div className="absolute bottom-3 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-white">
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-stone-300">
+                    <p className="text-[11px] uppercase tracking-wider text-neutral-300">
                       {m.architectLabel} <strong className="text-white">{project.architect}</strong>
                     </p>
-                    <h4 className="text-xl sm:text-2xl font-bold font-display leading-tight">
+                    <h4 className="text-xl sm:text-2xl font-bold font-display leading-tight text-white">
                       {project.name}
                     </h4>
                   </div>
-                  <div className="flex items-center gap-3 text-xs font-mono tabular-nums bg-stone-950/75 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 self-start sm:self-auto">
-                    <span className="text-[#e09f65] font-bold">{project.heightMeters} m</span>
-                    <span className="text-stone-500">|</span>
+                  <div className="flex items-center gap-3 text-xs font-mono tabular-nums bg-[#0A0A0A]/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 self-start sm:self-auto">
+                    <span className="text-white font-bold">{project.heightMeters} m</span>
+                    <span className="text-neutral-500">|</span>
                     <span>{project.floors} {m.floorsUnit}</span>
                   </div>
                 </div>
@@ -326,90 +324,90 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
 
               {/* 4-Card Architectural KPI Strip */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200 flex flex-col justify-between gap-2">
-                  <div className="flex items-center justify-between text-stone-500">
+                <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between gap-2">
+                  <div className="flex items-center justify-between text-neutral-500">
                     <span className="text-[11px] font-semibold uppercase tracking-wider">{m.kpiHeight}</span>
-                    <Ruler className="w-4 h-4 text-[#8F592B]" />
+                    <Ruler className="w-4 h-4 text-[#111111]" />
                   </div>
                   <div>
-                    <div className="text-lg sm:text-xl font-bold text-stone-900 font-mono tabular-nums">
+                    <div className="text-lg sm:text-xl font-bold text-[#111111] font-mono tabular-nums">
                       {project.heightMeters} m
                     </div>
-                    <div className="mt-1.5 h-1.5 w-full bg-stone-200 rounded-full overflow-hidden">
+                    <div className="mt-1.5 h-1.5 w-full bg-neutral-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#e09f65] rounded-full transition-all duration-500"
+                        className="h-full bg-[#111111] rounded-full transition-all duration-500"
                         style={{ width: `${heightRatio}%` }}
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200 flex flex-col justify-between gap-2">
-                  <div className="flex items-center justify-between text-stone-500">
+                <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between gap-2">
+                  <div className="flex items-center justify-between text-neutral-500">
                     <span className="text-[11px] font-semibold uppercase tracking-wider">{m.kpiFloors}</span>
-                    <Layers className="w-4 h-4 text-[#8F592B]" />
+                    <Layers className="w-4 h-4 text-[#111111]" />
                   </div>
-                  <div className="text-lg sm:text-xl font-bold text-stone-900 font-mono tabular-nums">
-                    {project.floors} <span className="text-xs font-normal text-stone-500">{m.floorsUnit}</span>
+                  <div className="text-lg sm:text-xl font-bold text-[#111111] font-mono tabular-nums">
+                    {project.floors} <span className="text-xs font-normal text-neutral-500">{m.floorsUnit}</span>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200 flex flex-col justify-between gap-2">
-                  <div className="flex items-center justify-between text-stone-500">
+                <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between gap-2">
+                  <div className="flex items-center justify-between text-neutral-500">
                     <span className="text-[11px] font-semibold uppercase tracking-wider">{m.kpiUnits}</span>
-                    <Building2 className="w-4 h-4 text-[#8F592B]" />
+                    <Building2 className="w-4 h-4 text-[#111111]" />
                   </div>
-                  <div className="text-lg sm:text-xl font-bold text-[#8F592B] font-mono tabular-nums">
-                    {project.availableUnits} <span className="text-xs font-normal text-stone-500">{m.unitsFree}</span>
+                  <div className="text-lg sm:text-xl font-bold text-[#111111] font-mono tabular-nums">
+                    {project.availableUnits} <span className="text-xs font-normal text-neutral-500">{m.unitsFree}</span>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200 flex flex-col justify-between gap-2">
-                  <div className="flex items-center justify-between text-stone-500">
+                <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 flex flex-col justify-between gap-2">
+                  <div className="flex items-center justify-between text-neutral-500">
                     <span className="text-[11px] font-semibold uppercase tracking-wider">{m.kpiCompletion}</span>
-                    <Calendar className="w-4 h-4 text-[#8F592B]" />
+                    <Calendar className="w-4 h-4 text-[#111111]" />
                   </div>
-                  <div className="text-lg sm:text-xl font-bold text-stone-900 font-mono tabular-nums">
+                  <div className="text-lg sm:text-xl font-bold text-[#111111] font-mono tabular-nums">
                     {project.completionDate}
                   </div>
                 </div>
               </div>
 
               {/* Architectural Overview Strip */}
-              <div className="p-4 sm:p-5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+              <div className="p-4 sm:p-5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
-                    <Award className="w-4 h-4 text-[#e09f65]" />
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#111111] flex items-center gap-1.5">
+                    <Award className="w-4 h-4 text-[#111111]" />
                     <span>{m.overviewTitle}</span>
                   </h4>
-                  <span className="text-xs font-mono text-[#8F592B] font-semibold">
+                  <span className="text-xs font-mono text-[#111111] font-semibold">
                     {project.priceRange}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-light">
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light">
                   {project.fullOverview}
                 </p>
               </div>
 
               {/* Interactive Vertical Tower Elevation & Typology Visualizer */}
-              <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                <div className="px-4 sm:px-5 py-3.5 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-                    <Building className="w-4 h-4 text-[#8F592B]" />
+              <div className="rounded-2xl border border-neutral-200 bg-neutral-50 overflow-hidden">
+                <div className="px-4 sm:px-5 py-3.5 bg-[#0A0A0A] border-b border-[#262626] flex flex-wrap items-center justify-between gap-2 text-white">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-1.5">
+                    <Building className="w-4 h-4 text-white" />
                     <span>{m.elevationMapTitle}</span>
                   </h4>
-                  <span className="text-[11px] font-mono text-stone-500">
-                    {project.heightMeters} m · {project.typologies.length} tiers
+                  <span className="text-[11px] font-mono text-neutral-400">
+                    {project.heightMeters} m · {project.typologies.length} {m.tiersUnit}
                   </span>
                 </div>
 
                 <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
                   {/* Left: Visual Interactive Tower Silhouette Stack (top-to-bottom pinnacle -> mid) */}
-                  <div className="md:col-span-5 flex flex-col justify-end items-center bg-[#FAF8F5] border border-stone-200 rounded-xl p-4">
+                  <div className="md:col-span-5 flex flex-col justify-end items-center bg-white border border-neutral-200 rounded-xl p-4">
                     {/* Architectural Spire Tip */}
                     <div className="flex flex-col items-center mb-1">
-                      <div className="w-0.5 h-4 bg-[#e09f65]" />
-                      <div className="w-6 h-1.5 bg-[#26211D] rounded-t-sm" />
+                      <div className="w-0.5 h-4 bg-[#111111]" />
+                      <div className="w-6 h-1.5 bg-[#111111] rounded-t-sm" />
                     </div>
 
                     <div className="w-full space-y-1.5 flex flex-col items-center">
@@ -418,7 +416,7 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                         .reverse()
                         .map(({ typ, originalIndex }) => {
                           const isSelected = selectedTypologyIndex === originalIndex;
-                          // Tapered skyscraper widths: top crown narrower (72%), upper (86%), mid sky (100%)
+                          // Tapered skyscraper widths: top crown narrower (76%), upper (88%), mid sky (100%)
                           const widthClass =
                             originalIndex === 2
                               ? 'w-[76%]'
@@ -433,14 +431,14 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                               onClick={() => setSelectedTypologyIndex(originalIndex)}
                               className={`${widthClass} text-start p-2.5 rounded-lg border transition-all cursor-pointer flex items-center justify-between gap-2 ${
                                 isSelected
-                                  ? 'bg-[#26211D] text-white border-[#26211D] shadow-sm'
-                                  : 'bg-white text-stone-800 border-stone-300 hover:border-[#e09f65]'
+                                  ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
+                                  : 'bg-neutral-50 text-[#111111] border-neutral-200 hover:bg-neutral-100 hover:border-[#111111]'
                               }`}
                             >
                               <div className="min-w-0">
                                 <span
                                   className={`text-[10px] font-mono uppercase tracking-wider block ${
-                                    isSelected ? 'text-[#e09f65]' : 'text-[#8F592B]'
+                                    isSelected ? 'text-neutral-300' : 'text-neutral-500'
                                   }`}
                                 >
                                   0{originalIndex + 1}
@@ -451,7 +449,7 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                               </div>
                               <span
                                 className={`text-[11px] font-mono tabular-nums shrink-0 ${
-                                  isSelected ? 'text-stone-200' : 'text-stone-500'
+                                  isSelected ? 'text-neutral-300' : 'text-neutral-500'
                                 }`}
                               >
                                 {typ.area}
@@ -462,42 +460,42 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                     </div>
 
                     {/* Podium Ground Line */}
-                    <div className="w-full h-2 bg-stone-300 rounded-b-md mt-2" />
+                    <div className="w-full h-2 bg-[#111111] rounded-b-md mt-2" />
                   </div>
 
                   {/* Right: Selected Tier Blueprint & Financial Visual Breakdown */}
-                  <div className="md:col-span-7 flex flex-col justify-between bg-stone-50 border border-stone-200 rounded-xl p-4 sm:p-5 space-y-4">
+                  <div className="md:col-span-7 flex flex-col justify-between bg-white border border-neutral-200 rounded-xl p-4 sm:p-5 space-y-4">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#8F592B] font-semibold">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 font-semibold">
                           {m.zoneLabels[selectedTypologyIndex] ?? m.zoneLabels[0]}
                         </span>
-                        <span className="text-xs font-mono font-semibold text-stone-700 bg-white px-2.5 py-0.5 rounded border border-stone-200">
+                        <span className="text-xs font-mono font-semibold text-white bg-[#111111] px-2.5 py-0.5 rounded">
                           {selectedTypology.available} {m.unitsFree}
                         </span>
                       </div>
 
                       <div>
-                        <h5 className="text-lg font-bold text-stone-900 font-display">
+                        <h5 className="text-lg font-bold text-[#111111] font-display">
                           {selectedTypology.name}
                         </h5>
-                        <p className="text-xs text-stone-600 mt-0.5">{selectedTypology.bedrooms}</p>
+                        <p className="text-xs text-neutral-600 mt-0.5">{selectedTypology.bedrooms}</p>
                       </div>
 
                       {/* Proportional Surface Area Visual Bar */}
-                      <div className="bg-white p-3.5 rounded-lg border border-stone-200 space-y-2">
+                      <div className="bg-neutral-50 p-3.5 rounded-lg border border-neutral-200 space-y-2">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-stone-500 flex items-center gap-1.5">
-                            <Maximize2 className="w-3.5 h-3.5 text-[#8F592B]" />
+                          <span className="text-neutral-600 flex items-center gap-1.5">
+                            <Maximize2 className="w-3.5 h-3.5 text-[#111111]" />
                             <span>{m.unitSurfaceLabel}</span>
                           </span>
-                          <span className="font-mono font-bold text-stone-900">
+                          <span className="font-mono font-bold text-[#111111]">
                             {selectedTypology.area}
                           </span>
                         </div>
-                        <div className="h-2 w-full bg-stone-100 rounded-full overflow-hidden">
+                        <div className="h-2 w-full bg-neutral-200 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-[#e09f65] rounded-full transition-all duration-500"
+                            className="h-full bg-[#111111] rounded-full transition-all duration-500"
                             style={{
                               width: `${Math.max(
                                 28,
@@ -509,16 +507,16 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-stone-200 space-y-2 text-xs">
+                    <div className="pt-3 border-t border-neutral-200 space-y-2 text-xs">
                       <div className="flex justify-between items-baseline gap-2">
-                        <span className="text-stone-600">{m.totalAssetAmount}</span>
-                        <span className="text-base sm:text-lg font-bold text-stone-900 font-mono tabular-nums">
+                        <span className="text-neutral-600">{m.totalAssetAmount}</span>
+                        <span className="text-base sm:text-lg font-bold text-[#111111] font-mono tabular-nums">
                           {selectedTypology.price}
                         </span>
                       </div>
                       <div className="flex justify-between items-baseline gap-2">
-                        <span className="text-stone-600">{m.depositLabel}</span>
-                        <span className="font-mono font-bold text-[#8F592B] tabular-nums">
+                        <span className="text-neutral-600">{m.depositLabel}</span>
+                        <span className="font-mono font-bold text-[#111111] tabular-nums">
                           {depositAmount.toLocaleString('en-US')} €
                         </span>
                       </div>
@@ -530,17 +528,17 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
               {/* Engineering Highlights & Residential Amenities Visual Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#8F592B]" />
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#111111] flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#111111]" />
                     <span>{m.engineeringHighlightsTitle}</span>
                   </h4>
                   <div className="space-y-2">
                     {project.highlights.map((highlight, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-lg bg-[#FAF8F5] border border-stone-200 flex items-start gap-2.5 text-xs text-stone-700"
+                        className="p-3 rounded-lg bg-neutral-50 border border-neutral-200 flex items-start gap-2.5 text-xs text-neutral-700"
                       >
-                        <span className="w-5 h-5 rounded-md bg-white border border-stone-200 text-[#8F592B] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                        <span className="w-5 h-5 rounded-md bg-[#111111] text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
                           0{idx + 1}
                         </span>
                         <span className="leading-relaxed">{highlight}</span>
@@ -550,17 +548,17 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                 </div>
 
                 <div className="space-y-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#e09f65]" />
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#111111] flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-[#111111]" />
                     <span>{m.amenitiesTitle}</span>
                   </h4>
                   <div className="space-y-2">
                     {project.amenities.map((amenity, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-lg bg-stone-50 border border-stone-200 flex items-start gap-2.5 text-xs text-stone-700"
+                        className="p-3 rounded-lg bg-neutral-50 border border-neutral-200 flex items-start gap-2.5 text-xs text-neutral-700"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#e09f65] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                         <span className="leading-relaxed">{amenity}</span>
                       </div>
                     ))}
@@ -569,20 +567,20 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
               </div>
 
               {/* Technical Sheet Action Bar */}
-              <div className="pt-4 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="pt-4 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={handleDownloadDossier}
-                  className="w-full sm:w-auto px-4 py-2.5 text-xs font-medium text-stone-700 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 border border-stone-200 rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2.5 text-xs font-semibold text-[#111111] bg-white hover:bg-neutral-100 border border-neutral-300 rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#8F592B]" />
+                  <Download className="w-3.5 h-3.5 text-[#111111]" />
                   <span>{m.downloadSpecs}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setActiveTab('reserve')}
-                  className="w-full sm:w-auto px-6 py-3 bg-[#e09f65] hover:bg-[#cf8c51] text-[#1F1C19] text-xs font-semibold rounded-md transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3 bg-[#111111] hover:bg-neutral-800 text-white text-xs font-semibold rounded-md transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>{m.proceedToReserveBtn}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -594,28 +592,28 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <div className="space-y-4">
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden border border-stone-200 relative bg-stone-100">
+                  <div className="aspect-[4/3] rounded-xl overflow-hidden border border-neutral-200 relative bg-neutral-100">
                     <img
                       src={project.imagePath}
                       alt={project.name}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute bottom-2 left-2 right-2 bg-stone-950/80 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs text-stone-200 flex items-center justify-between gap-2">
+                    <div className="absolute bottom-2 left-2 right-2 bg-[#0A0A0A]/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs text-white flex items-center justify-between gap-2">
                       <span className="font-mono text-white">
                         {project.heightMeters} m · {project.floors} {m.floorsUnit}
                       </span>
-                      <span className="text-[#e09f65] font-medium">{project.status}</span>
+                      <span className="text-neutral-300 font-medium">{project.status}</span>
                     </div>
                   </div>
 
                   {/* Certifications */}
-                  <div className="bg-stone-50 p-4 rounded-xl border border-stone-200 space-y-2">
-                    <h4 className="text-xs font-semibold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <Award className="w-3.5 h-3.5 text-[#e09f65]" />
+                  <div className="bg-neutral-50 p-4 rounded-xl border border-neutral-200 space-y-2">
+                    <h4 className="text-xs font-semibold text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
+                      <Award className="w-3.5 h-3.5 text-[#111111]" />
                       <span>{m.certificationsTitle}</span>
                     </h4>
-                    <ul className="text-xs text-stone-600 space-y-1">
+                    <ul className="text-xs text-neutral-600 space-y-1">
                       <li>• {project.certification}</li>
                       <li>
                         • {m.architectLabel} {project.architect}
@@ -629,17 +627,17 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
 
                 <div className="space-y-5">
                   <div>
-                    <h4 className="text-xs uppercase tracking-wider font-semibold text-stone-500 mb-1">
+                    <h4 className="text-xs uppercase tracking-wider font-semibold text-neutral-500 mb-1">
                       {m.overviewTitle}
                     </h4>
-                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-light">
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light">
                       {project.fullOverview}
                     </p>
                   </div>
 
                   {/* Select Typology */}
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#111111] mb-2">
                       {m.typologyLabel}
                     </label>
                     <div className="space-y-2">
@@ -649,23 +647,35 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                           onClick={() => setSelectedTypologyIndex(idx)}
                           className={`p-3 rounded-lg border text-start cursor-pointer transition-all flex items-center justify-between gap-2 ${
                             selectedTypologyIndex === idx
-                              ? 'bg-[#f8f3ec] border-[#e09f65] text-stone-900 shadow-xs'
-                              : 'bg-stone-50 border-stone-200 text-stone-700 hover:border-stone-300'
+                              ? 'bg-[#111111] border-[#111111] text-white shadow-xs'
+                              : 'bg-neutral-50 border-neutral-200 text-[#111111] hover:border-[#111111]'
                           }`}
                         >
                           <div>
-                            <span className="font-semibold text-xs block text-stone-900">
+                            <span className="font-semibold text-xs block">
                               {typ.name}
                             </span>
-                            <span className="text-[11px] text-stone-500">
+                            <span
+                              className={`text-[11px] ${
+                                selectedTypologyIndex === idx ? 'text-neutral-300' : 'text-neutral-500'
+                              }`}
+                            >
                               {typ.area} · {typ.bedrooms}
                             </span>
                           </div>
                           <div className="text-end shrink-0">
-                            <span className="font-mono text-xs font-bold text-[#8F592B] block">
+                            <span
+                              className={`font-mono text-xs font-bold block ${
+                                selectedTypologyIndex === idx ? 'text-white' : 'text-[#111111]'
+                              }`}
+                            >
                               {typ.price}
                             </span>
-                            <span className="text-[10px] text-stone-500 font-mono">
+                            <span
+                              className={`text-[10px] font-mono ${
+                                selectedTypologyIndex === idx ? 'text-neutral-400' : 'text-neutral-500'
+                              }`}
+                            >
                               {typ.available} {m.unitsFree}
                             </span>
                           </div>
@@ -675,21 +685,21 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                   </div>
 
                   {/* Pricing Breakdown Card */}
-                  <div className="p-4 bg-stone-50 rounded-xl border border-stone-200 text-xs space-y-1.5">
-                    <div className="flex justify-between text-stone-600 gap-2">
+                  <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200 text-xs space-y-1.5">
+                    <div className="flex justify-between text-neutral-600 gap-2">
                       <span>{m.totalAssetAmount}</span>
-                      <span className="font-mono text-stone-900 font-bold">
+                      <span className="font-mono text-[#111111] font-bold">
                         {selectedTypology.price}
                       </span>
                     </div>
-                    <div className="flex justify-between text-stone-600 gap-2">
+                    <div className="flex justify-between text-neutral-600 gap-2">
                       <span>{m.depositLabel}</span>
-                      <span className="font-mono text-[#8F592B] font-bold">
+                      <span className="font-mono text-[#111111] font-bold">
                         {depositAmount.toLocaleString('en-US')} €
                       </span>
                     </div>
-                    <div className="pt-2 text-[11px] text-stone-500 border-t border-stone-200 flex items-center gap-1.5">
-                      <Shield className="w-3.5 h-3.5 text-[#e09f65] shrink-0" />
+                    <div className="pt-2 text-[11px] text-neutral-500 border-t border-neutral-200 flex items-center gap-1.5">
+                      <Shield className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                       <span>{m.escrowNotice}</span>
                     </div>
                   </div>
@@ -697,16 +707,16 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
               </div>
 
               {/* Reservation or Acquisition Form */}
-              <div className="pt-6 border-t border-stone-200">
-                <h4 className="text-sm font-semibold text-stone-900 uppercase tracking-wider mb-4 flex items-center gap-2">
-                  <Building className="w-4 h-4 text-[#e09f65]" />
+              <div className="pt-6 border-t border-neutral-200">
+                <h4 className="text-sm font-semibold text-[#111111] uppercase tracking-wider mb-4 flex items-center gap-2">
+                  <Building className="w-4 h-4 text-[#111111]" />
                   <span>{m.formHeader}</span>
                 </h4>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-stone-700 mb-1">
+                      <label className="block text-xs font-medium text-[#111111] mb-1">
                         {m.fullNameLabel}
                       </label>
                       <input
@@ -715,11 +725,11 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                         placeholder="Maria Fontanals / Vance Holdings"
-                        className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-md text-xs text-stone-900 focus:outline-none focus:bg-white focus:border-[#e09f65] transition-colors"
+                        className="w-full px-3 py-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs text-[#111111] placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-[#111111] transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-stone-700 mb-1">
+                      <label className="block text-xs font-medium text-[#111111] mb-1">
                         {m.companyLabel}
                       </label>
                       <input
@@ -727,14 +737,14 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         placeholder="Skyline Capital Partners"
-                        className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-md text-xs text-stone-900 focus:outline-none focus:bg-white focus:border-[#e09f65] transition-colors"
+                        className="w-full px-3 py-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs text-[#111111] placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-[#111111] transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-stone-700 mb-1">
+                      <label className="block text-xs font-medium text-[#111111] mb-1">
                         {m.emailLabel}
                       </label>
                       <input
@@ -743,11 +753,11 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="investor@domain.com"
-                        className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-md text-xs text-stone-900 focus:outline-none focus:bg-white focus:border-[#e09f65] transition-colors"
+                        className="w-full px-3 py-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs text-[#111111] placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-[#111111] transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-stone-700 mb-1">
+                      <label className="block text-xs font-medium text-[#111111] mb-1">
                         {m.phoneLabel}
                       </label>
                       <input
@@ -755,13 +765,13 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+34 600 000 000"
-                        className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-md text-xs text-stone-900 focus:outline-none focus:bg-white focus:border-[#e09f65] transition-colors"
+                        className="w-full px-3 py-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs text-[#111111] placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-[#111111] transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-stone-700 mb-1">
+                    <label className="block text-xs font-medium text-[#111111] mb-1">
                       {m.commentsLabel}
                     </label>
                     <textarea
@@ -769,16 +779,16 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                       value={formData.comments}
                       onChange={(e) => setFormData({ ...formData, comments: e.target.value })}
                       placeholder={m.commentsPlaceholder}
-                      className="w-full px-3 py-2 bg-stone-50 border border-stone-300 rounded-md text-xs text-stone-900 focus:outline-none focus:bg-white focus:border-[#e09f65] transition-colors resize-none"
+                      className="w-full px-3 py-2 bg-neutral-50 border border-neutral-300 rounded-md text-xs text-[#111111] placeholder-neutral-400 focus:outline-none focus:bg-white focus:border-[#111111] transition-colors resize-none"
                     />
                   </div>
 
                   {submitError && (
                     <div
                       role="alert"
-                      className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center gap-2"
+                      className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800 flex items-center gap-2"
                     >
-                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
                       <span>{submitError}</span>
                     </div>
                   )}
@@ -787,7 +797,7 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                     <button
                       type="button"
                       onClick={handleDownloadDossier}
-                      className="text-xs text-stone-600 hover:text-[#8F592B] flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="text-xs text-neutral-600 hover:text-[#111111] flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>{m.downloadSpecs}</span>
@@ -796,7 +806,7 @@ Royal Skyline Global S.L. · DIFC Dubai · Brickell Miami · Roppongi Tokyo
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto px-6 py-3 bg-[#e09f65] hover:bg-[#cf8c51] disabled:opacity-60 text-[#1F1C19] text-xs font-semibold rounded-md transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full sm:w-auto px-6 py-3 bg-[#111111] hover:bg-neutral-800 disabled:opacity-60 text-white text-xs font-semibold rounded-md transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {isSubmitting ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

@@ -70,34 +70,34 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
       setNewsletterSubscribed(true);
       setNewsletterEmail('');
     } catch {
-      setNewsletterError('No s’ha pogut completar la subscripció ara mateix.');
+      setNewsletterError(t.newsletterError);
     } finally {
       setNewsletterSubmitting(false);
     }
   };
 
   return (
-    <section className="pt-28 sm:pt-32 pb-24 bg-[#F2F1EC] flex-1">
+    <section className="pt-28 sm:pt-32 pb-24 bg-white flex-1">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Page Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8F592B] mb-2">
-              <BookOpen className="w-3.5 h-3.5 text-[#e09f65]" />
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#111111] mb-2">
+              <BookOpen className="w-3.5 h-3.5 text-[#111111]" />
               <span>{t.kicker}</span>
-              <span aria-hidden="true" className="text-stone-400">·</span>
-              <span className="text-stone-600 normal-case font-normal">{t.kickerSub}</span>
+              <span aria-hidden="true" className="text-neutral-300">·</span>
+              <span className="text-neutral-500 normal-case font-normal">{t.kickerSub}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 tracking-tight font-display [text-wrap:balance]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111] tracking-tight font-display [text-wrap:balance]">
               {t.title}
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-stone-600 max-w-md font-light">{t.subtitle}</p>
+          <p className="text-xs sm:text-sm text-neutral-600 max-w-md font-light">{t.subtitle}</p>
         </div>
 
         {/* Featured Lead Study with Image */}
-        <article className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-stretch group">
-          <div className="lg:col-span-6 relative aspect-[4/3] lg:aspect-auto min-h-[280px] bg-stone-100 overflow-hidden">
+        <article className="bg-white border border-neutral-200 rounded-2xl overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-stretch group hover:border-[#111111] transition-colors">
+          <div className="lg:col-span-6 relative aspect-[4/3] lg:aspect-auto min-h-[280px] bg-neutral-100 overflow-hidden">
             <img
               src={leadPost.imagePath}
               alt={leadPost.title}
@@ -107,8 +107,8 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
           </div>
           <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500 mb-3">
-                <span className="font-semibold text-[#8F592B] uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500 mb-3">
+                <span className="font-semibold text-[#111111] uppercase tracking-wider">
                   {t.featuredBadge}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -116,21 +116,21 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
                 <span aria-hidden="true">·</span>
                 <span>{leadPost.readTime}</span>
               </div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-stone-900 font-display mb-3 group-hover:text-[#8F592B] transition-colors leading-snug">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#111111] font-display mb-3 group-hover:text-neutral-600 transition-colors leading-snug">
                 {leadPost.title}
               </h2>
-              <p className="text-sm text-stone-600 leading-relaxed font-light mb-6">
+              <p className="text-sm text-neutral-600 leading-relaxed font-light mb-6">
                 {leadPost.excerpt}
               </p>
             </div>
-            <div className="pt-4 border-t border-stone-150 flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
               <div className="text-xs">
-                <span className="font-semibold text-stone-900 block">{leadPost.author.name}</span>
-                <span className="text-stone-500">{leadPost.date}</span>
+                <span className="font-semibold text-[#111111] block">{leadPost.author.name}</span>
+                <span className="text-neutral-500">{leadPost.date}</span>
               </div>
               <button
                 onClick={() => onSelectArticle(leadPost)}
-                className="px-4 py-2.5 text-xs font-semibold text-[#1F1C19] bg-[#e09f65] hover:bg-[#cf8c51] rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 text-xs font-semibold text-white bg-[#111111] hover:bg-neutral-800 rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <span>{t.readFullReport}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -140,13 +140,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
         </article>
 
         {/* Category Filter Tabs (responsive 2x2 grid on narrow phones, clean single row on sm+) */}
-        <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center gap-1.5 p-1 bg-white border border-stone-250 rounded-lg w-full sm:w-fit max-w-full shadow-xs">
+        <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center gap-1.5 p-1 bg-neutral-100 border border-neutral-200 rounded-lg w-full sm:w-fit max-w-full shadow-xs">
           <button
             onClick={() => setSelectedCategory(ALL_CATEGORIES_KEY)}
             className={`min-w-0 px-2.5 sm:px-3.5 py-2 sm:py-1.5 text-xs font-medium leading-tight rounded-md transition-all text-center cursor-pointer sm:whitespace-nowrap ${
               selectedCategory === ALL_CATEGORIES_KEY
-                ? 'bg-[#26211D] text-white font-semibold shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-[#111111] text-white font-semibold shadow-xs'
+                : 'text-neutral-600 hover:text-[#111111]'
             }`}
           >
             {t.allCategories} ({representativePosts.length})
@@ -159,8 +159,8 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
                 onClick={() => setSelectedCategory(cat)}
                 className={`min-w-0 px-2.5 sm:px-3.5 py-2 sm:py-1.5 text-xs font-medium leading-tight rounded-md transition-all text-center cursor-pointer sm:whitespace-nowrap ${
                   selectedCategory === cat
-                    ? 'bg-[#26211D] text-white font-semibold shadow-xs'
-                    : 'text-stone-600 hover:text-stone-900'
+                    ? 'bg-[#111111] text-white font-semibold shadow-xs'
+                    : 'text-neutral-600 hover:text-[#111111]'
                 }`}
               >
                 {cat} ({count})
@@ -174,10 +174,10 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
           {filteredPosts.map((post) => (
             <article
               key={post.id}
-              className="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#e09f65]/50 transition-all duration-300 hover:shadow-md shadow-xs group"
+              className="bg-white border border-neutral-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#111111] transition-all duration-300 hover:shadow-md shadow-xs group"
             >
               <div>
-                <div className="aspect-[4/3] w-full overflow-hidden bg-stone-100">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
                   <img
                     src={post.imagePath}
                     alt={post.title}
@@ -187,27 +187,27 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
                   />
                 </div>
                 <div className="p-6 sm:p-7 pb-4">
-                  <div className="flex items-center gap-2 text-xs text-stone-500 mb-3">
-                    <span className="text-[#8F592B] font-semibold">{post.category}</span>
-                    <span aria-hidden="true" className="text-stone-400">·</span>
+                  <div className="flex items-center gap-2 text-xs text-neutral-500 mb-3">
+                    <span className="text-[#111111] font-semibold">{post.category}</span>
+                    <span aria-hidden="true" className="text-neutral-300">·</span>
                     <span>{post.readTime}</span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-stone-900 mb-3 font-display group-hover:text-[#8F592B] transition-colors leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#111111] mb-3 font-display group-hover:text-neutral-600 transition-colors leading-snug">
                     {post.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-light line-clamp-3">
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light line-clamp-3">
                     {post.excerpt}
                   </p>
                 </div>
               </div>
 
-              <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-stone-150 flex items-center justify-between">
-                <span className="text-xs text-stone-500 font-medium">{post.date}</span>
+              <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-neutral-200 flex items-center justify-between">
+                <span className="text-xs text-neutral-500 font-medium">{post.date}</span>
                 <button
                   onClick={() => onSelectArticle(post)}
-                  className="text-xs font-semibold text-[#8F592B] hover:text-[#1F1C19] flex items-center gap-1 transition-colors cursor-pointer group-hover:translate-x-0.5"
+                  className="text-xs font-semibold text-[#111111] hover:text-neutral-600 flex items-center gap-1 transition-colors cursor-pointer group-hover:translate-x-0.5"
                 >
                   <span>{t.readStudy}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -218,21 +218,21 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
         </div>
 
         {/* Executive Market Briefing Subscription */}
-        <div className="bg-white border border-stone-200 rounded-2xl p-7 sm:p-9 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="bg-[#0A0A0A] border border-[#262626] rounded-2xl p-7 sm:p-9 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-white">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#8F592B] mb-1">
-              <Mail className="w-3.5 h-3.5 text-[#e09f65]" />
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1">
+              <Mail className="w-3.5 h-3.5 text-white" />
               <span>{t.newsletterKicker}</span>
             </div>
-            <h2 className="text-xl font-bold text-stone-900 font-display mb-1">
+            <h2 className="text-xl font-bold text-white font-display mb-1">
               {t.newsletterTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 font-light">{t.newsletterBody}</p>
+            <p className="text-xs sm:text-sm text-neutral-300 font-light">{t.newsletterBody}</p>
           </div>
 
           {newsletterSubscribed ? (
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-lg">
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white bg-[#171717] border border-[#333333] px-4 py-3 rounded-lg">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-white" />
               <span>{t.newsletterSuccess}</span>
             </div>
           ) : (
@@ -244,18 +244,18 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ locale, onSelectArticl
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder={t.newsletterPlaceholder}
-                  className="px-4 py-2.5 bg-stone-50 border border-stone-300 rounded-md text-xs sm:text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:bg-white focus:border-[#e09f65] sm:min-w-[240px]"
+                  className="px-4 py-2.5 bg-[#171717] border border-[#333333] rounded-md text-xs sm:text-sm text-white placeholder-neutral-400 focus:outline-none focus:bg-[#222222] focus:border-white sm:min-w-[240px]"
                 />
                 <button
                   type="submit"
                   disabled={newsletterSubmitting}
-                  className="px-5 py-2.5 bg-[#e09f65] hover:bg-[#cf8c51] disabled:opacity-60 text-[#1F1C19] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                  className="px-5 py-2.5 bg-white hover:bg-neutral-200 disabled:opacity-60 text-[#0A0A0A] text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {newsletterSubmitting ? '...' : t.newsletterButton}
                 </button>
               </form>
               {newsletterError && (
-                <p className="text-xs text-rose-600">{newsletterError}</p>
+                <p className="text-xs text-neutral-300">{newsletterError}</p>
               )}
             </div>
           )}

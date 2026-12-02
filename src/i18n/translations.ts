@@ -16,6 +16,8 @@ export interface SiteTranslation {
   navMobileDossierCta: string;
   navMobileContactCta: string;
   regionSelectorLabel: string;
+  navAriaLabel: string;
+  mobileMenuAriaLabel: string;
   pageTitles: Record<PageRoute, string>;
   cities: {
     Dubai: string;
@@ -126,6 +128,7 @@ export interface SiteTranslation {
     newsletterSuccess: string;
     newsletterPlaceholder: string;
     newsletterButton: string;
+    newsletterError: string;
   };
   contact: {
     kicker: string;
@@ -162,6 +165,7 @@ export interface SiteTranslation {
     privacyNote: string;
     submittingText: string;
     submitBtn: string;
+    submitError: string;
     visitKicker: string;
     visitTitle: string;
     visitModes: { title: string; body: string }[];
@@ -244,6 +248,20 @@ export interface SiteTranslation {
     engineeringHighlightsTitle: string;
     amenitiesTitle: string;
     proceedToReserveBtn: string;
+    reservationError: string;
+    tiersUnit: string;
+    dossierHeading: string;
+    dossierProjectLabel: string;
+    dossierCityLabel: string;
+    dossierCertLabel: string;
+    dossierHeightLabel: string;
+    dossierUnitSection: string;
+    dossierTypologyLabel: string;
+    dossierAreaLabel: string;
+    dossierLayoutLabel: string;
+    dossierPriceLabel: string;
+    dossierHighlightsSection: string;
+    dossierAmenitiesSection: string;
   };
 }
 
@@ -262,6 +280,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
     navMobileDossierCta: 'Sol·licitar Dossier d’Inversió VIP',
     navMobileContactCta: 'Contactar Oficines Locals',
     regionSelectorLabel: 'Idioma',
+    navAriaLabel: 'Navegació principal',
+    mobileMenuAriaLabel: 'Obrir menú principal',
     pageTitles: {
       inici: 'Royal Skyline Global | Gratacels de Luxe a Dubai, Miami i Tòquio',
       cataleg: 'Serveis i Catàleg de Gratacels | Royal Skyline Global',
@@ -357,7 +377,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
     about: {
       kicker: 'Qui Som',
       kickerSub: 'Trajectòria i Filosofia Corporativa',
-      title: 'Pioners en el Desenvolupament de Megatallers a les 3 Capitals del Món',
+      title: 'Pioners en el Desenvolupament de Gratacels Megatall a les 3 Capitals del Món',
       introAfter: 'va néixer amb una missió clara: concebre, finançar i erigir els gratacels més icònics, sostenibles i segurs de la història contemporània. Amb equips tècnics permanents a Dubai, Miami i Tòquio, unim l’ambició arquitectònica amb la solvència financera més rigorosa.',
       badgeAwards: '5 Premis Internacionals CTBUH',
       badgeEngineers: '340+ Enginyers i Arquitectes',
@@ -405,6 +425,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       newsletterSuccess: 'Subscripció confirmada al butlletí institucional.',
       newsletterPlaceholder: 'correu@empresa.com',
       newsletterButton: 'Subscriure’s',
+      newsletterError: 'No s’ha pogut completar la subscripció ara mateix.',
     },
     contact: {
       kicker: 'Contacte Corporatiu',
@@ -441,6 +462,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       privacyNote: 'En enviar la consulta accepteu el tractament confidencial de dades sota la política de Royal Skyline Global. Resposta garantida en menys de 4 hores d\'horari operatiu.',
       submittingText: 'Tramitant amb la seu de',
       submitBtn: 'Tramitar Consulta Operativa',
+      submitError: 'No s’ha pogut enviar la sol·licitud en aquest moment. Si us plau, torna-ho a intentar d’aquí a uns instants.',
       visitKicker: 'Atenció Institucional',
       visitTitle: 'Modalitats d’Atenció i Visita Privada',
       visitModes: [
@@ -531,6 +553,20 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       engineeringHighlightsTitle: 'Enginyeria i Especificacions Estructurals',
       amenitiesTitle: 'Serveis i Equipaments Privats',
       proceedToReserveBtn: 'Reservar Aquesta Tipologia',
+      reservationError: 'No s’ha pogut tramitar la sol·licitud de reserva en aquest moment. Torna-ho a intentar.',
+      tiersUnit: 'nivells',
+      dossierHeading: 'ROYAL SKYLINE GLOBAL - DOSSIER EXECUTIU D’ADQUISICIÓ',
+      dossierProjectLabel: 'Projecte',
+      dossierCityLabel: 'Ciutat',
+      dossierCertLabel: 'Certificació',
+      dossierHeightLabel: 'Alçada',
+      dossierUnitSection: 'UNITAT',
+      dossierTypologyLabel: 'Tipologia',
+      dossierAreaLabel: 'Superfície',
+      dossierLayoutLabel: 'Distribució',
+      dossierPriceLabel: 'Preu',
+      dossierHighlightsSection: 'PUNTS CLAU',
+      dossierAmenitiesSection: 'SERVEIS I EQUIPAMENTS',
     },
   },
   es: {
@@ -547,6 +583,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
     navMobileDossierCta: 'Solicitar Dossier de Inversión VIP',
     navMobileContactCta: 'Contactar Oficinas Locales',
     regionSelectorLabel: 'Idioma',
+    navAriaLabel: 'Navegación principal',
+    mobileMenuAriaLabel: 'Abrir menú principal',
     pageTitles: {
       inici: 'Royal Skyline Global | Rascacielos de Lujo en Dubái, Miami y Tokio',
       cataleg: 'Servicios y Catálogo de Rascacielos | Royal Skyline Global',
@@ -642,7 +680,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
     about: {
       kicker: 'Quiénes Somos',
       kickerSub: 'Trayectoria y Filosofía Corporativa',
-      title: 'Pioneros en el Desarrollo de Megatallers en las 3 Capitales del Mundo',
+      title: 'Pioneros en el Desarrollo de Rascacielos Megatall en las 3 Capitales del Mundo',
       introAfter: 'nació con una misión clara: concebir, financiar y erigir los rascacielos más icónicos, sostenibles y seguros de la historia contemporánea. Con equipos técnicos permanentes en Dubái, Miami y Tokio, unimos la ambición arquitectónica con la solvencia financiera más rigurosa.',
       badgeAwards: '5 Premios Internacionales CTBUH',
       badgeEngineers: '340+ Ingenieros y Arquitectos',
@@ -690,6 +728,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       newsletterSuccess: 'Suscripción confirmada al boletín institucional.',
       newsletterPlaceholder: 'correo@empresa.com',
       newsletterButton: 'Suscribirse',
+      newsletterError: 'No se ha podido completar la suscripción en este momento.',
     },
     contact: {
       kicker: 'Contacto Corporativo',
@@ -726,6 +765,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       privacyNote: 'Al enviar la consulta acepta el tratamiento confidencial de datos bajo la política de Royal Skyline Global. Respuesta garantizada en menos de 4 horas hábiles.',
       submittingText: 'Tramitando con la sede de',
       submitBtn: 'Tramitar Consulta Operativa',
+      submitError: 'No se ha podido enviar la solicitud en este momento. Por favor, inténtelo de nuevo en unos instantes.',
       visitKicker: 'Atención Institucional',
       visitTitle: 'Modalidades de Atención y Visita Privada',
       visitModes: [
@@ -816,6 +856,20 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       engineeringHighlightsTitle: 'Ingeniería y Especificaciones Estructurales',
       amenitiesTitle: 'Servicios y Amenidades Privadas',
       proceedToReserveBtn: 'Reservar Esta Tipología',
+      reservationError: 'No se ha podido tramitar la solicitud de reserva en este momento. Inténtelo de nuevo.',
+      tiersUnit: 'niveles',
+      dossierHeading: 'ROYAL SKYLINE GLOBAL - DOSSIER EJECUTIVO DE ADQUISICIÓN',
+      dossierProjectLabel: 'Proyecto',
+      dossierCityLabel: 'Ciudad',
+      dossierCertLabel: 'Certificación',
+      dossierHeightLabel: 'Altura',
+      dossierUnitSection: 'UNIDAD',
+      dossierTypologyLabel: 'Tipología',
+      dossierAreaLabel: 'Superficie',
+      dossierLayoutLabel: 'Distribución',
+      dossierPriceLabel: 'Precio',
+      dossierHighlightsSection: 'PUNTOS CLAVE',
+      dossierAmenitiesSection: 'SERVICIOS Y AMENIDADES',
     },
   },
   en: {
@@ -832,6 +886,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
     navMobileDossierCta: 'Request VIP Investment Dossier',
     navMobileContactCta: 'Contact Local Offices',
     regionSelectorLabel: 'Language',
+    navAriaLabel: 'Main navigation',
+    mobileMenuAriaLabel: 'Open main menu',
     pageTitles: {
       inici: 'Royal Skyline Global | Luxury Skyscrapers in Dubai, Miami & Tokyo',
       cataleg: 'Services & Skyscraper Catalog | Royal Skyline Global',
@@ -975,6 +1031,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       newsletterSuccess: 'Subscription confirmed for the institutional briefing.',
       newsletterPlaceholder: 'email@company.com',
       newsletterButton: 'Subscribe',
+      newsletterError: 'Unable to complete the subscription right now.',
     },
     contact: {
       kicker: 'Corporate Contact',
@@ -1011,6 +1068,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       privacyNote: 'By submitting this form you agree to confidential data processing under Royal Skyline Global policy. Guaranteed reply within 4 business hours.',
       submittingText: 'Routing to office:',
       submitBtn: 'Submit Operational Inquiry',
+      submitError: 'Unable to send your inquiry right now. Please try again in a few moments.',
       visitKicker: 'Institutional Advisory',
       visitTitle: 'Private Viewing & Briefing Modalities',
       visitModes: [
@@ -1101,6 +1159,20 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       engineeringHighlightsTitle: 'Structural Engineering & Specs',
       amenitiesTitle: 'Private Amenities & Facilities',
       proceedToReserveBtn: 'Reserve Selected Typology',
+      reservationError: 'Unable to process your reservation request right now. Please try again.',
+      tiersUnit: 'tiers',
+      dossierHeading: 'ROYAL SKYLINE GLOBAL - EXECUTIVE ACQUISITION DOSSIER',
+      dossierProjectLabel: 'Project',
+      dossierCityLabel: 'City',
+      dossierCertLabel: 'Certification',
+      dossierHeightLabel: 'Height',
+      dossierUnitSection: 'UNIT',
+      dossierTypologyLabel: 'Typology',
+      dossierAreaLabel: 'Area',
+      dossierLayoutLabel: 'Layout',
+      dossierPriceLabel: 'Price',
+      dossierHighlightsSection: 'HIGHLIGHTS',
+      dossierAmenitiesSection: 'AMENITIES',
     },
   },
   ar: {
@@ -1117,6 +1189,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
     navMobileDossierCta: 'طلب ملف الاستثمار لكبار الشخصيات',
     navMobileContactCta: 'التواصل مع المكاتب المحلية',
     regionSelectorLabel: 'اللغة',
+    navAriaLabel: 'التنقل الرئيسي',
+    mobileMenuAriaLabel: 'فتح القائمة الرئيسية',
     pageTitles: {
       inici: 'رويال سكاي لاين العالمية | ناطحات سحاب فاخرة في دبي وميامي وطوكيو',
       cataleg: 'الخدمات وكتالوج المشاريع | رويال سكاي لاين العالمية',
@@ -1260,6 +1334,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       newsletterSuccess: 'تم تأكيد الاشتراك في النشرة المؤسسية بنجاح.',
       newsletterPlaceholder: 'email@company.com',
       newsletterButton: 'اشتراك',
+      newsletterError: 'تعذر إتمام الاشتراك في الوقت الحالي.',
     },
     contact: {
       kicker: 'التواصل المؤسسي',
@@ -1296,6 +1371,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       privacyNote: 'بإرسال هذا النموذج فإنك توافق على المعالجة السرية للبيانات وفق سياسة رويال سكاي لاين العالمية. رد مضمون خلال 4 ساعات عمل.',
       submittingText: 'جارٍ الإرسال إلى مكتب',
       submitBtn: 'إرسال الاستفسار التشغيلي',
+      submitError: 'تعذر إرسال طلبكم في الوقت الحالي. يرجى المحاولة مرة أخرى بعد قليل.',
       visitKicker: 'الخدمة المؤسسية',
       visitTitle: 'خيارات الاستقبال والزيارات الخاصة',
       visitModes: [
@@ -1386,6 +1462,20 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       engineeringHighlightsTitle: 'المواصفات الهندسية والإنشائية',
       amenitiesTitle: 'المرافق والخدمات الحصرية',
       proceedToReserveBtn: 'حجز هذا النموذج',
+      reservationError: 'تعذر إتمام طلب الحجز في الوقت الحالي. يرجى المحاولة مجدداً.',
+      tiersUnit: 'مستويات',
+      dossierHeading: 'رويال سكاي لاين العالمية - الملف التنفيذي للاستحواذ',
+      dossierProjectLabel: 'المشروع',
+      dossierCityLabel: 'المدينة',
+      dossierCertLabel: 'الشهادة البيئية',
+      dossierHeightLabel: 'الارتفاع',
+      dossierUnitSection: 'الوحدة',
+      dossierTypologyLabel: 'النموذج',
+      dossierAreaLabel: 'المساحة',
+      dossierLayoutLabel: 'التوزيع',
+      dossierPriceLabel: 'السعر',
+      dossierHighlightsSection: 'أبرز المزايا',
+      dossierAmenitiesSection: 'المرافق والخدمات',
     },
   },
   ja: {
@@ -1402,6 +1492,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
     navMobileDossierCta: 'VIP投資資料を請求する',
     navMobileContactCta: '現地オフィスへ連絡',
     regionSelectorLabel: '言語',
+    navAriaLabel: 'メインナビゲーション',
+    mobileMenuAriaLabel: 'メインメニューを開く',
     pageTitles: {
       inici: 'Royal Skyline Global | ドバイ・マイアミ・東京の最高級超高層レジデンス',
       cataleg: 'サービス・物件カタログ | Royal Skyline Global',
@@ -1545,6 +1637,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       newsletterSuccess: '機関向けニュースレターへの登録が完了しました。',
       newsletterPlaceholder: 'email@company.com',
       newsletterButton: '登録する',
+      newsletterError: '現在、登録を完了できませんでした。',
     },
     contact: {
       kicker: 'お問い合わせ',
@@ -1581,6 +1674,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       privacyNote: '送信することでRoyal Skyline Globalの機密情報取扱方針に同意したものとみなされます。4営業時間以内にご回答いたします。',
       submittingText: '送信中：',
       submitBtn: 'お問い合わせを送信する',
+      submitError: '現在お問い合わせを送信できませんでした。しばらくしてから再度お試しください。',
       visitKicker: '機関投資家向け対応',
       visitTitle: '個別視察およびブリーフィング方式',
       visitModes: [
@@ -1671,6 +1765,20 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       engineeringHighlightsTitle: '構造エンジニアリング・技術仕様',
       amenitiesTitle: '専用アメニティ・付帯設備',
       proceedToReserveBtn: '選択したタイプを予約する',
+      reservationError: '現在予約リクエストを処理できませんでした。もう一度お試しください。',
+      tiersUnit: '階層タイプ',
+      dossierHeading: 'ROYAL SKYLINE GLOBAL - エグゼクティブ取得資料',
+      dossierProjectLabel: 'プロジェクト',
+      dossierCityLabel: '都市',
+      dossierCertLabel: '認証',
+      dossierHeightLabel: '高さ',
+      dossierUnitSection: 'ユニット詳細',
+      dossierTypologyLabel: 'タイプ',
+      dossierAreaLabel: '専有面積',
+      dossierLayoutLabel: '間取り',
+      dossierPriceLabel: '価格',
+      dossierHighlightsSection: '主な特徴',
+      dossierAmenitiesSection: '専用設備・サービス',
     },
   },
   fr: {
@@ -1687,6 +1795,8 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
     navMobileDossierCta: 'Demander le Dossier VIP',
     navMobileContactCta: 'Contacter nos Bureaux',
     regionSelectorLabel: 'Langue',
+    navAriaLabel: 'Navigation principale',
+    mobileMenuAriaLabel: 'Ouvrir le menu principal',
     pageTitles: {
       inici: 'Royal Skyline Global | Gratte-ciels de Luxe à Dubaï, Miami et Tokyo',
       cataleg: 'Services & Catalogue | Royal Skyline Global',
@@ -1830,6 +1940,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       newsletterSuccess: 'Inscription confirmée au bulletin institutionnel.',
       newsletterPlaceholder: 'email@entreprise.com',
       newsletterButton: 'S’inscrire',
+      newsletterError: 'Impossible de finaliser l’inscription pour le moment.',
     },
     contact: {
       kicker: 'Contact Corporate',
@@ -1866,6 +1977,7 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       privacyNote: 'En envoyant ce formulaire, vous acceptez le traitement confidentiel selon la politique de Royal Skyline Global. Réponse sous 4 heures ouvrées.',
       submittingText: 'Transmission au bureau :',
       submitBtn: 'Transmettre la Demande',
+      submitError: 'Impossible d’envoyer votre demande pour le moment. Veuillez réessayer dans quelques instants.',
       visitKicker: 'Accompagnement Institutionnel',
       visitTitle: 'Modalités de Visite Privée et d’Entretien',
       visitModes: [
@@ -1956,6 +2068,20 @@ export const TRANSLATIONS: Record<Locale, SiteTranslation> = {
       engineeringHighlightsTitle: 'Ingénierie & Spécifications Structurelles',
       amenitiesTitle: 'Équipements & Services Privés',
       proceedToReserveBtn: 'Réserver Cette Typologie',
+      reservationError: 'Impossible de traiter votre demande de réservation pour le moment. Veuillez réessayer.',
+      tiersUnit: 'niveaux',
+      dossierHeading: 'ROYAL SKYLINE GLOBAL - DOSSIER EXÉCUTIF D’ACQUISITION',
+      dossierProjectLabel: 'Projet',
+      dossierCityLabel: 'Ville',
+      dossierCertLabel: 'Certification',
+      dossierHeightLabel: 'Hauteur',
+      dossierUnitSection: 'UNITÉ',
+      dossierTypologyLabel: 'Typologie',
+      dossierAreaLabel: 'Surface',
+      dossierLayoutLabel: 'Configuration',
+      dossierPriceLabel: 'Prix',
+      dossierHighlightsSection: 'POINTS CLÉS',
+      dossierAmenitiesSection: 'ÉQUIPEMENTS ET SERVICES',
     },
   },
 };

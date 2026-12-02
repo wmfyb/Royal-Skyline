@@ -153,7 +153,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#F8F7F4] text-stone-900 flex flex-col font-sans selection:bg-[#e09f65]/30 selection:text-[#1F1C19]">
+    <div className="min-h-screen w-full overflow-x-clip bg-white text-[#111111] flex flex-col font-sans selection:bg-[#111111] selection:text-white">
       {/* 1. Navbar Superior */}
       <Navbar
         activePage={activePage}
